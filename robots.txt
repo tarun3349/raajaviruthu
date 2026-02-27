@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# Block common non-public folders (none right now, keep for future)
+Disallow: /admin/
+Disallow: /api/
+Disallow: /backend/
+
+# Crawl-delay for very aggressive bots (polite hint; many ignore this)
+Crawl-delay: 5
+
+# Primary site URL
+Host: www.raajavirundhu.com
+
+# Sitemap (update this URL if your sitemap lives elsewhere)
+Sitemap: https://www.raajavirundhu.com/sitemap.xml
+
