@@ -101,9 +101,10 @@ if (lightbox && lightboxImg && lightboxCaption) {
   });
 }
 
-// Scroll-in animations
+// Scroll-in animations (mobile-friendly: lower threshold, rootMargin for early trigger)
 const animated = document.querySelectorAll('.animate-on-scroll');
 if ('IntersectionObserver' in window) {
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -113,7 +114,10 @@ if ('IntersectionObserver' in window) {
         }
       });
     },
-    { threshold: 0.15 }
+    {
+      threshold: isMobile ? 0.02 : 0.15,
+      rootMargin: isMobile ? '0px 0px 80px 0px' : '0px 0px 0px 0px'
+    }
   );
 
   animated.forEach((el) => observer.observe(el));

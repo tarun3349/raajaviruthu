@@ -1412,6 +1412,19 @@ html {
   }
 }
 
+/* Ensure Our Specialties & menu section visible on mobile (fallback if JS delayed) */
+@media (max-width: 768px) {
+  #menu .animate-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+  #menu .stagger-grid .cards-grid .card {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
 @media (max-width: 480px) {
   .section {
     padding: 3.5rem 0;
